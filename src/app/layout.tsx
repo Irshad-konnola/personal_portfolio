@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import Link from "next/link";
+import { SiteNavigation } from "@/components/site-navigation";
 import { siteUrl, indexable, email, fullName } from "@/lib/site";
 import "./globals.css";
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
-  display: "swap",
-});
-const space = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
   display: "swap",
 });
 // Public content is prerendered; native controls keep the main journey usable without JavaScript.
@@ -30,7 +26,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = {
-  themeColor: "#f5f8f0",
+  themeColor: "#f8faf9",
   colorScheme: "light",
 };
 export default function RootLayout({
@@ -39,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${space.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
@@ -48,17 +44,7 @@ export default function RootLayout({
           <Link className="wordmark" href="/" aria-label="Irshad K home">
             irshad<span className="brand-dot">.</span>
           </Link>
-          <nav aria-label="Main navigation">
-            <Link href="/work">Work</Link>
-            <Link href="/about#experience">Experience</Link>
-            <Link href="/about">About</Link>
-            <Link href="/contact" className="mobile-contact">
-              Contact
-            </Link>
-          </nav>
-          <Link href="/contact" className="nav-contact">
-            Let’s talk
-          </Link>
+          <SiteNavigation />
         </header>
         {children}
         <footer className="site-footer container">

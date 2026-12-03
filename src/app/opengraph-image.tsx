@@ -8,8 +8,8 @@ export default function Image() {
       style={{
         width: "100%",
         height: "100%",
-        background: "#f5f8f0",
-        color: "#17251d",
+        background: "#f8faf9",
+        color: "#182b32",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -24,7 +24,7 @@ export default function Image() {
         }}
       >
         <span>Irshad Konnola</span>
-        <span style={{ color: "#1947dc" }}>
+        <span style={{ color: "#176b60" }}>
           SOFTWARE ENGINEER · FOUNDER, TENCIO
         </span>
       </div>
@@ -37,14 +37,10 @@ export default function Image() {
           lineHeight: 1.05,
         }}
       >
-        <span>Engineering</span>
-        <span
-          style={{ color: "#1947dc", background: "#d0f477", padding: "0 14px" }}
-        >
-          for real life.
-        </span>
+        <span>Building software</span>
+        <span style={{ color: "#176b60" }}>for real work.</span>
       </div>
-      <div style={{ display: "flex", fontSize: 20, color: "#536250" }}>
+      <div style={{ display: "flex", fontSize: 20, color: "#59676a" }}>
         BUSINESS APPLICATIONS / HARDWARE INTEGRATIONS / WEB, DESKTOP & MOBILE
       </div>
     </div>,

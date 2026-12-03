@@ -36,20 +36,19 @@ export default function Home() {
           <div className="hero-copy">
             <p className="hello">Hello, I’m Irshad Konnola.</p>
             <h1 id="hero-heading">
-              Engineering
-              <br />
-              for <em>real life.</em>
+              Building software <br />
+              for <em>real work.</em>
             </h1>
             <p className="hero-summary">
-              I build applications, connect hardware, and turn business
-              workflows into software people use.
+              I build business applications and hardware integrations, from
+              first conversation to daily use.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/work">
                 Explore my work
               </Link>
               <a
-                className="text-link"
+                className="button button-outline"
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -58,7 +57,7 @@ export default function Home() {
               </a>
             </div>
             <p className="hero-evidence">
-              3+ years in software engineering · Founder of Tencio
+              3+ years building business software · Founder of Tencio
             </p>
           </div>
           <ProductPreview />
@@ -112,17 +111,17 @@ export default function Home() {
                 <dd>Altrex Fitness · Malappuram</dd>
               </div>
             </dl>
-            <Link className="button button-lime" href="/work/altrex-gms">
-              Read the Tencio GMS case study
+            <Link className="button button-primary" href="/work/altrex-gms">
+              Explore the case study
             </Link>
           </div>
           <figure className="flagship-visual">
             <div className="product-stamp">
               <strong>239</strong>
               <span>
-                registered records
+                registered member records
                 <br />
-                in the supplied snapshot
+                in the documented snapshot
               </span>
             </div>
             <Image

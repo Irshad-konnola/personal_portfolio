@@ -19,11 +19,16 @@ Open http://localhost:3000. No database or third-party API credentials are neede
 
 - Public pages are prerendered. Project routes use `generateStaticParams`, and unknown project slugs return 404.
 - Product switching uses native radio controls. Case-study chapters and workflow disclosures work without JavaScript.
+- Mobile navigation uses a native disclosure, with keyboard dismissal, outside-click handling, and active-route indication added as a small client enhancement.
 - Local screenshots use Next.js image optimization; fonts are self-hosted at build time.
 - Metadata includes canonical URLs, Open Graph and Twitter previews, sitemap, and structured data describing visible content.
 - Contact links open email or LinkedIn. This site has no contact-form backend.
 
 Content lives in `src/lib/projects.ts`, `src/app/`, and `src/components/gms-case-study.tsx`. Identity and metadata helpers are in `src/lib/site.tsx`. Owner-supplied, redacted product images are in `public/projects/`.
+
+## Visual system
+
+Warm-white surfaces, charcoal typography, and a deep-teal accent keep attention on the work. One self-hosted Inter family, shared spacing and border tokens, and restrained image framing apply across the site. Phone layouts use a compact header, full-width project copy, and separate media areas instead of squeezing desktop columns. Text enlargement and keyboard navigation are checked alongside ordinary responsive layouts.
 
 ## Verify changes
 

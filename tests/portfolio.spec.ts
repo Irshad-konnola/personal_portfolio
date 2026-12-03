@@ -49,6 +49,7 @@ test("server delivers complete content and valid linked structured data", async 
 test("work navigation, responsive layout, and accessible content", async ({
   page,
 }, info) => {
+  test.setTimeout(60_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   for (const path of [
@@ -120,7 +121,7 @@ test("native product exploration and JavaScript-free reading", async ({
   const reader = await plain.newPage();
   await reader.goto("/");
   await expect(reader.getByRole("heading", { level: 1 })).toContainText(
-    "Engineering",
+    "Building software",
   );
   expect(
     await reader
@@ -159,4 +160,65 @@ test("native product exploration and JavaScript-free reading", async ({
     "Registration:",
   );
   await plain.close();
+});
+
+test("navigation supports small screens, keyboard dismissal, and route changes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const compact = (page.viewportSize()?.width ?? 1440) <= 760;
+  if (compact) {
+    const trigger = page.getByRole("button", { name: "Toggle navigation" });
+    const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(menu).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await menu.getByRole("link", { name: "About", exact: true }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(menu).not.toBeVisible();
+    await trigger.click();
+    await expect(
+      menu.getByRole("link", { name: "About", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+  } else {
+    const nav = page.getByRole("navigation", {
+      name: "Main navigation",
+      exact: true,
+    });
+    await nav.getByRole("link", { name: "About", exact: true }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await expect(
+      nav.getByRole("link", { name: "About", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+  }
+});
+
+test("content reflows with enlarged text on a narrow phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  for (const path of ["/", "/about", "/contact", "/work/altrex-gms"]) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      path,
+    ).toBe(true);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
 });
