@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Irshad Konnola | Engineering portfolio
 
-## Getting Started
+[Portfolio](https://irshadkonnola.vercel.app) · [Selected work](https://irshadkonnola.vercel.app/work) · [Contact](https://irshadkonnola.vercel.app/contact)
 
-First, run the development server:
+A work-led portfolio built with Next.js App Router, React, and TypeScript. It presents Tencio products, client work, and professional contributions with clear responsibility boundaries. Tencio GMS is the product; Altrex Fitness is its first customer deployment. Its documented snapshot contains 239 registered member records, rather than a monthly-active-user claim.
 
-```bash
+## Run locally
+
+Use Node.js 22.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. No database or third-party API credentials are needed. Copy `.env.example` when overriding the canonical origin or indexing settings.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Public pages are prerendered. Project routes use `generateStaticParams`, and unknown project slugs return 404.
+- Product switching uses native radio controls. Case-study chapters and workflow disclosures work without JavaScript.
+- Local screenshots use Next.js image optimization; fonts are self-hosted at build time.
+- Metadata includes canonical URLs, Open Graph and Twitter previews, sitemap, and structured data describing visible content.
+- Contact links open email or LinkedIn. This site has no contact-form backend.
 
-## Learn More
+Content lives in `src/lib/projects.ts`, `src/app/`, and `src/components/gms-case-study.tsx`. Identity and metadata helpers are in `src/lib/site.tsx`. Owner-supplied, redacted product images are in `public/projects/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Verify changes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+npm run build
+npm run typecheck
+npm run test:e2e
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Browser tests use installed Google Chrome locally. In CI, install Playwright Chromium with `npx playwright install --with-deps chromium`. Tests start a production server on port 4317 and cover server-rendered content, metadata, structured-data syntax, navigation, responsive overflow, automated accessibility checks, reduced motion, keyboard controls, and reading without JavaScript. Automated checks do not establish complete accessibility conformance.
 
-## Deploy on Vercel
+The GitHub workflow runs the same build, type check, and browser tests on pushes and pull requests. Local Lighthouse scores are lab measurements; field Core Web Vitals should be assessed after launch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment and indexing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This repository is linked to the existing Vercel project `personal-portfolio`. The production branch is `main`.
+
+Set these variables in Vercel, then rebuild:
+
+| Variable         | Production                         | Preview / development |
+| ---------------- | ---------------------------------- | --------------------- |
+| `SITE_URL`       | `https://irshadkonnola.vercel.app` | Same canonical origin |
+| `SITE_INDEXABLE` | `true`                             | `false`               |
+
+Indexing is opt-in. Vercel preview and development deployments remain `noindex` even if the indexing variable is accidentally enabled. Crawling stays allowed so crawlers can read that instruction. `/business` permanently redirects to `/tencio`; the old resume URL redirects to `/resume.pdf`.
+
+After release, verify the live canonical links, robots rules, sitemap, social image, redirects, and resume. Verify domain ownership in Google Search Console and submit `/sitemap.xml`. Search visibility and AI citations are not guaranteed. Google's [AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) follows the same foundations as ordinary search: accessible pages, useful first-hand content, and accurate supporting information.
+
+## Documents and content accuracy
+
+`python scripts/create-resume.py` generates a searchable one-page resume; `python scripts/create-gms-case-study.py` generates the reusable case-study documents. These scripts require ReportLab, PyMuPDF, Pillow, and Windows Arial fonts. Render and inspect generated PDFs before replacing public documents.
+
+Employer products remain confidential; the site describes individual contributions without distributing employer source code. Product limitations are stated alongside shipped capabilities. Backups, additional GMS deployments, and shared multi-tenancy remain future work. Research captures, personal planning notes, credentials, and generated QA outputs are excluded from this repository and deployment.
+
+## Rights
+
+This repository is public for inspection. No open-source license is granted for the portfolio, client products, screenshots, or branding. Do not assume permission to redistribute client assets. The planned independent Instagram project will have its own license.

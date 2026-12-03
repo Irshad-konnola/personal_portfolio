@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+tmp
+output
+test-results
+playwright-report
+plan.md
+verification.json
+.env*
+tests
+scripts
+*.tsbuildinfo
+.github
+playwright.config.ts
