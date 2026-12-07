@@ -15,6 +15,7 @@ const skills = [
       "Electron",
       "React Native",
       "Vite",
+      "Flutter",
     ],
   },
   {
@@ -34,7 +35,7 @@ const skills = [
     title: "Delivery & operations",
     items: ["Docker", "GitHub Actions", "Sentry"],
   },
-  { title: "Currently practising", items: ["Jest", "Playwright", "Flutter"] },
+  { title: "Currently practising", items: ["Jest", "Playwright"] },
 ];
 export default function About() {
   return (
@@ -55,8 +56,8 @@ export default function About() {
           <em>Engineer by practice.</em>
         </h1>
         <p>
-          I’m Irshad Konnola, a full-stack engineer based in Kerala, India, and
-          the founder of Tencio.
+          I’m Irshad Konnola, a product engineer based in Kerala, India, and the
+          founder of Tencio.
         </p>
       </div>
       <div className="prose-grid">
@@ -110,15 +111,17 @@ export default function About() {
             <h3>Full Stack Engineer</h3>
             <p>Ogera Ventures</p>
             <div className="experience-detail">
-              <h4>HRMS: UI enhancements and quality assurance</h4>
+              <h4>HRM and CRM software</h4>
               <p>
-                Since 10 November 2026, I have contributed UI enhancements and
-                quality assurance to a multi-tenant HRMS application across web
-                and mobile. The product is currently in its testing phase.
+                Since November 2026, I have worked on full-stack and Flutter
+                development for HRM and CRM software: Flutter mobile screens and
+                user flows for a multi-tenant HRM product, web features and
+                interface improvements with Next.js, and end-to-end testing
+                before release.
               </p>
               <p>
-                The application uses Flutter and Next.js. I work with a senior
-                Flutter developer, a backend developer, and HR colleagues.
+                I work with a senior Flutter developer, a backend developer, and
+                HR colleagues.
               </p>
             </div>
           </div>
@@ -127,7 +130,7 @@ export default function About() {
           <span>AUG 2025 — AUG 2026</span>
           <div>
             <h3>
-              Software Engineer <span>Frontend</span>
+              Junior Software Engineer <span>Frontend</span>
             </h3>
             <p>Nasscript Software Innovations</p>
             <div className="experience-detail">
@@ -158,6 +161,11 @@ export default function About() {
                   business models were key engineering challenges in this work.
                 </li>
               </ul>
+              <p>
+                I also built a tourism product, with a React admin panel and
+                three React Native apps for users, drivers and supervisors, and
+                CRM solutions with Strapi CMS.
+              </p>
               <p>
                 I collaborated with a Django backend developer, QA, marketing
                 and HR colleagues, and junior developers.
@@ -201,8 +209,8 @@ export default function About() {
             I build SaaS products, business integrations, and web experiences,
             with experience delivering web, desktop, and mobile interfaces.
             Selected projects include Tencio GMS and Tencio Menu Hub. I am
-            interested in full-stack engineering work spanning applications,
-            data, integrations, and ongoing operation.
+            interested in product engineering work spanning applications, data,
+            integrations, and ongoing operation.
           </p>
         </details>
         <details>

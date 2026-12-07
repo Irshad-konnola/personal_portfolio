@@ -4,8 +4,8 @@ import { ProductPreview } from "@/components/product-preview";
 import { JsonLd, person, siteUrl, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
-  "Irshad Konnola — Full-Stack Engineer",
-  "Full-stack engineer in Kerala working with TypeScript, Next.js and PostgreSQL: gym and restaurant products, POS, hardware, WhatsApp and AI integrations.",
+  "Irshad Konnola — Product Engineer",
+  "Product engineer in Kerala working with TypeScript, Next.js and PostgreSQL: gym and restaurant products, POS, hardware, WhatsApp and AI integrations.",
   "/",
 );
 
@@ -21,7 +21,7 @@ export default function Home() {
               "@type": "WebSite",
               "@id": `${siteUrl}/#website`,
               url: siteUrl,
-              name: "Irshad Konnola — Full-Stack Engineer",
+              name: "Irshad Konnola — Product Engineer",
               publisher: { "@id": `${siteUrl}/#person` },
             },
           ],
@@ -29,20 +29,20 @@ export default function Home() {
       />
       <section className="hero container" aria-labelledby="hero-heading">
         <div className="hero-topline">
-          <p>Full-stack engineer & founder</p>
+          <p>Product engineer & founder</p>
           <p>Kerala, India</p>
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="hello">Hello, I’m Irshad Konnola.</p>
             <h1 id="hero-heading">
-              Full-stack software <br />
+              Software built <br />
               for <em>real businesses.</em>
             </h1>
             <p className="hero-summary">
-              I’m a full-stack engineer working with TypeScript, React, Next.js
-              and PostgreSQL: business software, hardware and WhatsApp
-              integrations, and AI features.
+              I’m a product engineer working with TypeScript, React, Next.js and
+              PostgreSQL: business software, hardware and WhatsApp integrations,
+              and AI features.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/work">
@@ -228,16 +228,13 @@ export default function Home() {
             <h3>Full Stack Engineer</h3>
             <p>Ogera Ventures</p>
           </div>
-          <p>
-            UI enhancements and QA for a web and mobile HRMS, currently in
-            testing.
-          </p>
+          <p>Full-stack and Flutter development on HRM and CRM software.</p>
         </div>
         <div className="experience-row">
           <span>Aug 2025 — Aug 2026</span>
           <div>
             <h3>
-              Software Engineer <span>Frontend</span>
+              Junior Software Engineer <span>Frontend</span>
             </h3>
             <p>Nasscript Software Innovations</p>
           </div>

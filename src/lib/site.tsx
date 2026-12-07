@@ -47,13 +47,13 @@ export const person = {
   name: fullName,
   alternateName: "Irshad K",
   url: siteUrl,
-  jobTitle: "Full Stack Engineer",
+  jobTitle: "Product Engineer",
   worksFor: { "@type": "Organization", name: "Ogera Ventures" },
   description:
     "Software engineer based in Kerala, India and founder of Tencio. Building SaaS products, business automation, and web experiences.",
   sameAs: [
     "https://github.com/Irshad-konnola",
-    "https://www.linkedin.com/in/irshad-konnola-954516226",
+    "https://www.linkedin.com/in/irshad-konnola",
   ],
   knowsAbout: [
     "Software engineering",

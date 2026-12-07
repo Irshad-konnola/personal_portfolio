@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${fullName} — Full-Stack Engineer`,
+    default: `${fullName} — Product Engineer`,
     template: `%s — ${fullName}`,
   },
   description:
@@ -53,7 +53,7 @@ export default function RootLayout({
               irshad<span className="brand-dot">.</span>
             </Link>
             <p>
-              Full-Stack Engineer & Founder of Tencio.
+              Product Engineer & Founder of Tencio.
               <br />
               Kerala, India.
             </p>
@@ -67,7 +67,7 @@ export default function RootLayout({
               GitHub
             </a>
             <a
-              href="https://www.linkedin.com/in/irshad-konnola-954516226"
+              href="https://www.linkedin.com/in/irshad-konnola"
               target="_blank"
               rel="noopener noreferrer"
             >

@@ -25,7 +25,7 @@ export default function Image() {
       >
         <span>Irshad Konnola</span>
         <span style={{ color: "#176b60" }}>
-          FULL-STACK ENGINEER · FOUNDER, TENCIO
+          PRODUCT ENGINEER · FOUNDER, TENCIO
         </span>
       </div>
       <div
@@ -37,7 +37,7 @@ export default function Image() {
           lineHeight: 1.05,
         }}
       >
-        <span>Full-stack software</span>
+        <span>Software built</span>
         <span style={{ color: "#176b60" }}>for real businesses.</span>
       </div>
       <div style={{ display: "flex", fontSize: 20, color: "#59676a" }}>

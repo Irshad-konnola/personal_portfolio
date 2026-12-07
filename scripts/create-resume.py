@@ -37,28 +37,29 @@ def link(label, url):
     return f'<link href="{url}" color="#164e80">{label}</link>'
 
 p("Irshad Konnola", "name")
-p("Full-Stack Engineer", "title")
+p("Product Engineer", "title")
 p("Malappuram, Kerala, India | +91 9072239599 | irshadkonnola.dev@gmail.com", "contact")
-p(" | ".join([link("Portfolio", "https://irshadkonnola.vercel.app"), link("GitHub", "https://github.com/Irshad-konnola"), link("LinkedIn", "https://www.linkedin.com/in/irshad-konnola-954516226")]), "contact")
+p(" | ".join([link("Portfolio", "https://irshadkonnola.vercel.app"), link("GitHub", "https://github.com/Irshad-konnola"), link("LinkedIn", "https://www.linkedin.com/in/irshad-konnola")]), "contact")
 
 p("SUMMARY", "section")
-p("Full-stack engineer with 3+ years across web, desktop, and mobile, including ERP, restaurant POS, and current HRMS work. AWS Certified Cloud Practitioner. Founder of Tencio, building and operating gym and restaurant products. Experience in business workflows, hardware integrations, UI development, and product support.")
+p("Product engineer with 3+ years across web, desktop, and mobile, including ERP, restaurant POS, and current HRMS work. AWS Certified Cloud Practitioner. Founder of Tencio, building and operating gym and restaurant products. Experience in business workflows, hardware integrations, UI development, and product support.")
 
 p("SKILLS", "section")
-p("<b>Applications:</b> React, Vite, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Electron, React Native (Expo)")
+p("<b>Applications:</b> React, Vite, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Electron, React Native (Expo), Flutter")
 p("<b>Data and integrations:</b> Supabase, PostgreSQL, Row Level Security, REST APIs, Sanity, Razorpay, Meta WhatsApp Business API, WebSockets, Hikvision devices")
 p("<b>Engineering tools:</b> Redux Toolkit, TanStack Query, Git, GitHub Actions, Sentry, Docker")
 p("<b>AI:</b> Gemini API, Groq API, LLM tool calling, Vercel AI SDK (including an AI project-outline generator on the Tencio website)")
-p("<b>Currently practising:</b> Jest, React Testing Library, Playwright, Flutter")
+p("<b>Currently practising:</b> Jest, React Testing Library, Playwright")
 
 p("EXPERIENCE", "section")
 p("Full Stack Engineer | Ogera Ventures | Nov 2026 - Present", "role")
-bullet("Contribute UI enhancements and quality assurance to a multi-tenant HRMS using Flutter and Next.js, currently in testing. Collaborate with senior Flutter, backend, and HR colleagues.")
-p("Software Engineer (Frontend) | Nasscript Software Innovations | Aug 2025 - Aug 2026", "role")
+bullet("Full-stack and Flutter development on HRM and CRM software: Flutter screens and user flows for a multi-tenant HRM product, web features in Next.js, and end-to-end testing before release.")
+p("Junior Software Engineer (Frontend) | Nasscript Software Innovations | Aug 2025 - Aug 2026", "role")
 bullet("Contributed React/Vite inventory, sales, purchase, and warehouse workflows. Delivered modules were used by wholesalers and vehicle spare-parts businesses in Qatar and Saudi Arabia.")
 bullet("Built restaurant POS menus, kitchen order tickets (KOT), and billing for four tenants in a team of about six; integrated receipt printing across web and Electron.")
 bullet("Dockerised the ERP project. Collaborated with Django backend developers, QA, and junior developers.")
 bullet("Also built domain-resolved storefront interfaces and a React Native (Expo) van-sales application.")
+bullet("Built a tourism product (React admin panel and three React Native apps) and CRM solutions with Strapi CMS.")
 p("Junior Software Engineer (Frontend) | Zlight Research Pvt Ltd | Jul 2023 - Jul 2025", "role")
 bullet("One of two frontend developers on Zearch (Next.js/TypeScript), a service booking product with customer and manager portals: WebSocket availability updates, booking synchronization, and validated forms.")
 bullet("Integrated Python REST APIs, added code splitting, and took on SEO work.")
@@ -87,7 +88,7 @@ review = pymupdf.open(output)
 print("Pages", len(review))
 assert len(review) == 1, "Review the resume density before replacing the public version"
 text = review[0].get_text()
-for phrase in ["Full-Stack Engineer", "Tencio GMS", "239 registered member records", "10+ templates", "Ogera Ventures", "Nov 2026 - Present", "Aug 2025 - Aug 2026"]:
+for phrase in ["Product Engineer", "Tencio GMS", "239 registered member records", "10+ templates", "Ogera Ventures", "Nov 2026 - Present", "Aug 2025 - Aug 2026"]:
     assert phrase in text, phrase
 assert "automated backups" not in text
 assert "Nasscript Software Innovations | Aug 2025 - Present" not in text

@@ -25,8 +25,8 @@ export default function Contact() {
           <p className="eyebrow">TEAMS & OPPORTUNITIES</p>
           <h2>Let’s talk engineering.</h2>
           <p>
-            I’m interested in full-stack engineering roles: remote, in Kerala,
-            or in Bengaluru. Share your team, the role, and the product you’re
+            I’m interested in product engineering roles: remote, in Kerala, or
+            in Bengaluru. Share your team, the role, and the product you’re
             building, especially where applications, integrations, and business
             workflows meet.
           </p>
@@ -61,7 +61,7 @@ export default function Contact() {
           Based in Kerala, India · Reach out by email or{" "}
           <a
             className="text-link"
-            href="https://www.linkedin.com/in/irshad-konnola-954516226"
+            href="https://www.linkedin.com/in/irshad-konnola"
             target="_blank"
             rel="noopener noreferrer"
           >

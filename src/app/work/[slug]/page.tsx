@@ -127,7 +127,7 @@ export default async function CaseStudy({
           <p>
             Written by Irshad Konnola
             <br />
-            Full-Stack Engineer
+            Product Engineer
           </p>
           {p.repo && (
             <a

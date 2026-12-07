@@ -126,7 +126,7 @@ test("native product exploration and JavaScript-free reading", async ({
   const reader = await plain.newPage();
   await reader.goto("/");
   await expect(reader.getByRole("heading", { level: 1 })).toContainText(
-    "Full-stack software",
+    "Software built",
   );
   expect(
     await reader
