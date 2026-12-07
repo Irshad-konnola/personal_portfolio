@@ -4,8 +4,8 @@ import { ProductPreview } from "@/components/product-preview";
 import { JsonLd, person, siteUrl, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
-  "Irshad Konnola — Software Engineer & Product Builder",
-  "Irshad Konnola builds business software across web, desktop and mobile. Explore Tencio products, ERP and POS experience, hardware integrations, and the decisions behind the work.",
+  "Irshad Konnola — Full-Stack Engineer",
+  "Full-stack engineer in Kerala working with TypeScript, Next.js and PostgreSQL: gym and restaurant products, POS, hardware, WhatsApp and AI integrations.",
   "/",
 );
 
@@ -21,7 +21,7 @@ export default function Home() {
               "@type": "WebSite",
               "@id": `${siteUrl}/#website`,
               url: siteUrl,
-              name: "Irshad Konnola — Software Engineer",
+              name: "Irshad Konnola — Full-Stack Engineer",
               publisher: { "@id": `${siteUrl}/#person` },
             },
           ],
@@ -29,19 +29,20 @@ export default function Home() {
       />
       <section className="hero container" aria-labelledby="hero-heading">
         <div className="hero-topline">
-          <p>Software engineer & founder</p>
+          <p>Full-stack engineer & founder</p>
           <p>Kerala, India</p>
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="hello">Hello, I’m Irshad Konnola.</p>
             <h1 id="hero-heading">
-              Building software <br />
-              for <em>real work.</em>
+              Full-stack software <br />
+              for <em>real businesses.</em>
             </h1>
             <p className="hero-summary">
-              I build business applications and hardware integrations, from
-              first conversation to daily use.
+              I’m a full-stack engineer working with TypeScript, React, Next.js
+              and PostgreSQL: business software, hardware and WhatsApp
+              integrations, and AI features.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/work">
@@ -57,14 +58,15 @@ export default function Home() {
               </a>
             </div>
             <p className="hero-evidence">
-              3+ years building business software · Founder of Tencio
+              3+ years building business software · AWS Certified Cloud
+              Practitioner
             </p>
           </div>
           <ProductPreview />
         </div>
         <div className="capabilities" aria-label="Areas of experience">
           <span>Business applications</span>
-          <span>Hardware integrations</span>
+          <span>Hardware, WhatsApp & AI integrations</span>
           <span>Web, desktop & mobile</span>
         </div>
       </section>
@@ -185,15 +187,16 @@ export default function Home() {
             <p className="project-note">
               Nasscript Software Innovations · React, Vite, Electron
             </p>
-            <Link className="text-link" href="/about#experience">
-              Explore my company experience
+            <Link className="text-link" href="/work/restaurant-pos">
+              Read the restaurant POS story
             </Link>
           </article>
         </div>
         <div className="more-work">
           <p>
-            Also delivered: content-managed websites for retail and interior
-            design businesses.
+            Also: <Link href="/work/nadan-ai">Nadan AI</Link>, an LLM calorie
+            logging prototype, <Link href="/work/zearch">Zearch</Link> booking
+            portals, and websites for retail and interior design businesses.
           </p>
           <Link className="text-link" href="/work">
             Browse all selected work
@@ -222,7 +225,7 @@ export default function Home() {
         <div className="experience-row">
           <span>Nov 2026 — present</span>
           <div>
-            <h3>Full-Stack Developer & Flutter Developer</h3>
+            <h3>Full Stack Engineer</h3>
             <p>Ogera Ventures</p>
           </div>
           <p>
@@ -239,8 +242,8 @@ export default function Home() {
             <p>Nasscript Software Innovations</p>
           </div>
           <p>
-            ERP inventory, sales, receipt printing and restaurant POS across web
-            and Electron applications.
+            Restaurant POS, ERP inventory and sales, and hardware integrations
+            across web and Electron, in a team of about six.
           </p>
         </div>
         <div className="experience-row">
@@ -251,7 +254,10 @@ export default function Home() {
             </h3>
             <p>Zlight Research</p>
           </div>
-          <p>Booking interfaces, API integration and real-time availability.</p>
+          <p>
+            Customer and manager portals for auditorium, parking and other
+            service bookings, with real-time availability.
+          </p>
         </div>
       </section>
 

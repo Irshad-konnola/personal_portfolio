@@ -4,10 +4,12 @@ export type Project = {
   category: string;
   heading: string;
   summary: string;
+  description?: string;
+  testimonial?: { quote: string; author: string; role: string };
   color: string;
   image: string;
-  live: string;
-  repo: string;
+  live?: string;
+  repo?: string;
   stack: string[];
   role: string;
   context: string;
@@ -45,7 +47,6 @@ export const projects: Project[] = [
     imageCaption:
       "The Altrex Fitness deployment, using the gym’s branding. Personal details and the revenue total are redacted.",
     live: "https://altrex-gms.netlify.app",
-    repo: "altrex-gms",
     stack: ["Next.js", "TypeScript", "Supabase", "Razorpay"],
     role: "Sole developer & product owner",
     facts: [
@@ -99,10 +100,128 @@ export const projects: Project[] = [
       },
     ],
     nextSteps: [
-      "Implement a repeatable backup process and verify that data can be restored.",
+      "Verify that backups can be restored.",
       "Make onboarding and updates repeatable across separately deployed gyms.",
       "Explore shared multi-tenancy with custom domains and subdomains.",
       "Develop a companion mobile experience for exercise tracking and follow-ups.",
+    ],
+  },
+  {
+    slug: "restaurant-pos",
+    name: "Restaurant POS",
+    category: "COMPANY WORK / NASSCRIPT",
+    heading: "From the menu to the printed receipt.",
+    summary:
+      "Restaurant point of sale within a multi-tenant ERP: menus, kitchen tickets, billing and hardware integration.",
+    color: "stone",
+    image: "/projects/pos-flow.svg",
+    imageAlt:
+      "Diagram of the POS workflow from menu to kitchen ticket to receipt",
+    imageWidth: 900,
+    imageHeight: 580,
+    imageCaption:
+      "A workflow illustration. The employer’s screens and source code are not published.",
+    stack: ["React", "Vite", "Electron", "Docker"],
+    role: "Software engineer in a team of about six",
+    context:
+      "At Nasscript Software Innovations I built restaurant POS features inside the company’s ERP, which served web and Electron desktop clients. The POS work covered four tenants.",
+    approach: [
+      {
+        title: "The order workflow",
+        text: "I worked on menus, kitchen order tickets (KOT) and billing.",
+      },
+      {
+        title: "Working with hardware",
+        text: "I handled hardware integrations, including electronic receipt printers, across the web and Electron applications.",
+      },
+      {
+        title: "The hardest part: one interface, different tenants",
+        text: "The most difficult work was the UI for different tenants, especially on a very small electronic POS billing machine. A layout that works on a desktop does not simply fit that screen.",
+      },
+      {
+        title: "Shipping the ERP",
+        text: "I dockerised the ERP project. I collaborated with a Django backend developer, QA and other colleagues.",
+      },
+    ],
+    takeaway:
+      "A point of sale has to fit the counter it runs on: the printer and the desktop client matter as much as the screen.",
+  },
+  {
+    slug: "zearch",
+    name: "Zearch",
+    category: "COMPANY WORK / ZLIGHT RESEARCH",
+    heading: "Booking a space, seeing what’s free.",
+    summary:
+      "A service booking product for auditoriums, parking slots and more, with customer and manager portals.",
+    color: "stone",
+    image: "/projects/booking-flow.svg",
+    imageAlt:
+      "Diagram of customer and manager portals sharing live availability",
+    imageWidth: 900,
+    imageHeight: 580,
+    imageCaption:
+      "A workflow illustration. The employer’s screens and source code are not published.",
+    stack: ["Next.js", "TypeScript", "WebSockets", "REST APIs"],
+    role: "One of two frontend developers",
+    context:
+      "Zearch let customers book services such as auditoriums and parking slots, while managers handled them from a separate portal. At Zlight Research, two of us shared the work on its Next.js and TypeScript frontend.",
+    approach: [
+      {
+        title: "Two portals, one availability picture",
+        text: "I built booking interfaces for the customer and manager sides, with WebSocket availability updates and booking synchronization.",
+      },
+      {
+        title: "Connecting to the backend",
+        text: "I integrated Python REST APIs and built accessible interfaces with validated forms.",
+      },
+      {
+        title: "Page weight and search",
+        text: "I added code splitting and also took on SEO work.",
+      },
+    ],
+    takeaway:
+      "In a booking product, what the screen says is available has to keep up with what other people are booking.",
+  },
+  {
+    slug: "nadan-ai",
+    testimonial: {
+      quote:
+        "… I pitched the concept to Tencio, and they brought Nadan AI to life flawlessly. Having a fast, intuitive AI fitness companion is a game-changer. …",
+      author: "Harif",
+      role: "Medical Representative & Fitness Enthusiast",
+    },
+    name: "Nadan AI",
+    category: "BUILT FOR A FRIEND / AI",
+    heading: "Log a meal the way you’d say it.",
+    summary:
+      "A calorie logging prototype that takes English, Malayalam or Manglish and saves an LLM’s estimate.",
+    color: "stone",
+    image: "/projects/nadan-ai.png",
+    imageAlt: "Nadan AI calorie logging web application",
+    imageWidth: 900,
+    imageHeight: 540,
+    live: "https://nadan-ai.vercel.app",
+    repo: "nadan-ai",
+    stack: ["Next.js", "Gemini", "Vercel AI SDK", "PostgreSQL"],
+    role: "Developer",
+    context:
+      "Food in Kerala is often described in Malayalam or Manglish. I built Nadan AI to a friend’s requirement: a prototype that accepts a sentence about what you ate and records an estimate of calories and protein.",
+    approach: [
+      {
+        title: "Tool calling instead of parsing replies",
+        text: "The model calls a food-logging tool with defined fields: the original text, an English translation, calories and protein. The server then saves them.",
+      },
+      {
+        title: "Streaming and storage",
+        text: "Replies stream through the Vercel AI SDK. Entries and daily totals are stored in PostgreSQL on Neon using Drizzle.",
+      },
+    ],
+    takeaway:
+      "An LLM estimate is a starting point, not a measurement. Checking its accuracy is the next piece of work.",
+    nextSteps: [
+      "Add sign-in so each person has a separate log.",
+      "Build a test set of local dishes and measure estimate errors.",
+      "Limit request rates and validate input on the server.",
     ],
   },
   {
@@ -155,11 +274,19 @@ export const projects: Project[] = [
   },
   {
     slug: "bloom-space",
+    testimonial: {
+      quote:
+        "Working with Tencio was a seamless experience. … They delivered a high-performance, premium website that beautifully showcases our portfolio and has significantly elevated our brand.",
+      author: "Jiyad",
+      role: "Director, Bloomspace Interiors",
+    },
     name: "Bloom Space",
     category: "CLIENT WORK / UAE",
     heading: "A digital space for physical spaces.",
     summary:
       "A considered digital showroom for an Abu Dhabi interior design business.",
+    description:
+      "Case study: a Next.js and Sanity website for an Abu Dhabi interior design business, with managed content and Snap Pixel tracking.",
     color: "stone",
     image: "/projects/bloom.webp",
     imageAlt: "Bloom Space interior design website with architectural imagery",
@@ -195,6 +322,8 @@ export const projects: Project[] = [
     heading: "A local business, thoughtfully online.",
     summary:
       "A storefront and content workflow for a menswear business in Malappuram.",
+    description:
+      "Case study: a Next.js and Sanity storefront for a Malappuram menswear business, with owner-managed offers and local SEO.",
     color: "stone",
     image: "/projects/mensclub.webp",
     imageAlt: "MensClub retail website showing clothing collections",

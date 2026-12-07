@@ -8,6 +8,7 @@ const links = [
   { href: "/work", label: "Work" },
   { href: "/about#experience", label: "Experience" },
   { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
 ];
 
 export function SiteNavigation() {

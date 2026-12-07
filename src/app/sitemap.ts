@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/tencio",
     "/contact",
+    "/services",
     ...projects.map((p) => `/work/${p.slug}`),
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 }

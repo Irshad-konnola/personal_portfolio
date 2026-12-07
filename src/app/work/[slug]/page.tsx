@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
 import { pageMeta, JsonLd, siteUrl } from "@/lib/site";
+import { Testimonial } from "@/components/testimonial";
 import { GmsCaseStudy } from "@/components/gms-case-study";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const p = projects.find((p) => p.slug === slug);
-  return p ? pageMeta(p.name, p.summary, `/work/${slug}`) : {};
+  return p ? pageMeta(p.name, p.description ?? p.summary, `/work/${slug}`) : {};
 }
 export default async function CaseStudy({
   params,
@@ -126,16 +127,18 @@ export default async function CaseStudy({
           <p>
             Written by Irshad Konnola
             <br />
-            Software Engineer
+            Full-Stack Engineer
           </p>
-          <a
-            className="text-link"
-            href={`https://github.com/Irshad-konnola/${p.repo}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View repository
-          </a>
+          {p.repo && (
+            <a
+              className="text-link"
+              href={`https://github.com/Irshad-konnola/${p.repo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View repository
+            </a>
+          )}
         </aside>
         <article className="case-copy">
           <h2>The problem behind the product.</h2>
@@ -168,17 +171,22 @@ export default async function CaseStudy({
             </section>
           )}
           <blockquote>{p.takeaway}</blockquote>
+          {p.testimonial && <Testimonial {...p.testimonial} />}
           <div className="case-links">
-            <a
-              className="button button-light"
-              href={p.live}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Visit live website
-            </a>
+            {p.live && (
+              <a
+                className="button button-light"
+                href={p.live}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit live website
+              </a>
+            )}
             <Link className="button button-outline" href="/contact">
-              Discuss a similar project
+              {p.category.startsWith("COMPANY")
+                ? "Discuss an engineering role"
+                : "Discuss a similar project"}
             </Link>
           </div>
         </article>

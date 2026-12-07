@@ -21,6 +21,7 @@ export default function Work() {
           problem, a particular set of constraints, and people at the other end.
         </p>
       </div>
+      <h2 className="visually-hidden">Projects</h2>
       <div className="project-grid">
         {projects.map((p) => (
           <ProjectCard project={p} key={p.slug} />

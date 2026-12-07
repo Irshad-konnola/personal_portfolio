@@ -73,6 +73,16 @@ export default function Tencio() {
           </div>
         </div>
       </div>
+      <section className="service-section" aria-labelledby="blueprint-heading">
+        <h2 id="blueprint-heading">An AI project outline</h2>
+        <p>
+          The Tencio website has a blueprint generator. A visitor describes an
+          idea, answers a few questions, and receives an outline with
+          architecture, first-phase scope, timeline and next steps. It streams
+          replies through the Vercel AI SDK, using Groq-hosted models with
+          Gemini as a fallback.
+        </p>
+      </section>
       <section className="contact-banner">
         <p className="eyebrow">HAVE A BUSINESS PROBLEM TO SOLVE?</p>
         <h2>

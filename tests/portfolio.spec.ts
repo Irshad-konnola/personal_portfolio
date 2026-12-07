@@ -9,10 +9,14 @@ test("server delivers complete content and valid linked structured data", async 
     "/about",
     "/tencio",
     "/contact",
+    "/services",
     "/work/altrex-gms",
     "/work/tencio-menu-hub",
     "/work/bloom-space",
     "/work/mensclub",
+    "/work/restaurant-pos",
+    "/work/zearch",
+    "/work/nadan-ai",
   ]) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
@@ -58,6 +62,7 @@ test("work navigation, responsive layout, and accessible content", async ({
     "/about",
     "/tencio",
     "/contact",
+    "/services",
     "/work/altrex-gms",
     "/work/tencio-menu-hub",
   ]) {
@@ -121,7 +126,7 @@ test("native product exploration and JavaScript-free reading", async ({
   const reader = await plain.newPage();
   await reader.goto("/");
   await expect(reader.getByRole("heading", { level: 1 })).toContainText(
-    "Building software",
+    "Full-stack software",
   );
   expect(
     await reader
@@ -207,7 +212,13 @@ test("content reflows with enlarged text on a narrow phone", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  for (const path of ["/", "/about", "/contact", "/work/altrex-gms"]) {
+  for (const path of [
+    "/",
+    "/about",
+    "/contact",
+    "/services",
+    "/work/altrex-gms",
+  ]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => {

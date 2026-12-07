@@ -5,6 +5,7 @@ import { CaseSchema } from "@/components/case-schema";
 
 const chapters = [
   ["brief", "The brief"],
+  ["architecture", "Architecture"],
   ["hardware", "Hardware change"],
   ["automation", "Daily operations"],
   ["constraints", "Operating constraints"],
@@ -88,7 +89,7 @@ export function GmsCaseStudy({
             </a>
             <a
               className="text-link"
-              href={project.live}
+              href={project.live!}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -133,14 +134,6 @@ export function GmsCaseStudy({
                 {label}
               </a>
             ))}
-            <a
-              className="chapter-source"
-              href={`https://github.com/Irshad-konnola/${project.repo}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View repository
-            </a>
           </nav>
         </aside>
         <article className="engineering-story">
@@ -177,6 +170,51 @@ export function GmsCaseStudy({
               follow-ups. The product needed to fit the way the owner and
               trainers worked each day.
             </p>
+          </section>
+
+          <section id="architecture" className="story-chapter">
+            <p className="eyebrow">System overview</p>
+            <h2>How the pieces connect.</h2>
+            <p>
+              A Next.js application hosted on Netlify stores its data in
+              Supabase PostgreSQL. Attendance arrives through the gym PC, shown
+              in the next section. Payments and reminders follow their own
+              paths.
+            </p>
+            <figure className="workflow-figure">
+              <figcaption>Payments</figcaption>
+              <ol className="workflow-lane">
+                <li>
+                  <span>In the application</span>
+                  <strong>Razorpay payment link</strong>
+                </li>
+                <li>
+                  <span>At Razorpay</span>
+                  <strong>Member pays</strong>
+                </li>
+                <li>
+                  <span>Back in the application</span>
+                  <strong>Verified webhook</strong>
+                </li>
+              </ol>
+            </figure>
+            <figure className="workflow-figure">
+              <figcaption>Scheduled reminders</figcaption>
+              <ol className="workflow-lane">
+                <li>
+                  <span>GitHub Actions</span>
+                  <strong>Daily schedule</strong>
+                </li>
+                <li>
+                  <span>In the application</span>
+                  <strong>Protected job route</strong>
+                </li>
+                <li>
+                  <span>WhatsApp Cloud API</span>
+                  <strong>Member message</strong>
+                </li>
+              </ol>
+            </figure>
           </section>
 
           <section id="hardware" className="story-chapter">
@@ -217,8 +255,8 @@ export function GmsCaseStudy({
                 </li>
               </ol>
               <p>
-                The PC is part of the operating setup. Automatic startup does
-                not establish offline recovery or event-replay guarantees.
+                The PC is part of the operating setup. If the connection is
+                interrupted, attendance syncs once it is connected again.
               </p>
             </figure>
             <p>
@@ -329,6 +367,11 @@ export function GmsCaseStudy({
               </p>
             </div>
             <p>
+              I set up Sentry to capture application errors. GitHub Actions runs
+              type checking, linting and a build on changes, and triggers the
+              daily status and reminder jobs.
+            </p>
+            <p>
               Today the offer is a one-time implementation. For another gym, the
               intended approach is a separate deployment using the customer’s
               accounts and credentials. Keeping one maintained codebase and
@@ -367,12 +410,10 @@ export function GmsCaseStudy({
             <div className="next-steps">
               <h3>The next engineering priorities</h3>
               <ul>
+                <li>Verify that backups can be restored.</li>
                 <li>
-                  Implement a repeatable backup process and verify restoration.
-                </li>
-                <li>
-                  Review behavior when the gym PC, network or external provider
-                  is unavailable.
+                  Test and document recovery after PC, network or provider
+                  outages.
                 </li>
                 <li>
                   Make customer onboarding and updates repeatable across
@@ -398,10 +439,7 @@ export function GmsCaseStudy({
           <div>
             <p className="eyebrow">Another product story</p>
             <h2>{next.name}</h2>
-            <p>
-              A changing café menu and a discovery problem outside the
-              application.
-            </p>
+            <p>{next.summary}</p>
           </div>
           <span className="button button-outline">Explore the project</span>
         </Link>

@@ -5,6 +5,37 @@ export const metadata = pageMeta(
   "Explore Irshad Konnola’s software engineering work across multi-tenant ERP, HRMS, Electron restaurant POS, web, mobile, and Tencio products.",
   "/about",
 );
+const skills = [
+  {
+    title: "Applications",
+    items: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Electron",
+      "React Native",
+      "Vite",
+    ],
+  },
+  {
+    title: "Data & integrations",
+    items: [
+      "PostgreSQL",
+      "Supabase",
+      "REST APIs",
+      "WebSockets",
+      "Razorpay",
+      "WhatsApp automation",
+      "Hardware devices",
+    ],
+  },
+  { title: "AI", items: ["Gemini API", "Groq API", "LLM tool calling"] },
+  {
+    title: "Delivery & operations",
+    items: ["Docker", "GitHub Actions", "Sentry"],
+  },
+  { title: "Currently practising", items: ["Jest", "Playwright", "Flutter"] },
+];
 export default function About() {
   return (
     <main id="main" className="container">
@@ -24,7 +55,7 @@ export default function About() {
           <em>Engineer by practice.</em>
         </h1>
         <p>
-          I’m Irshad Konnola, a software engineer based in Kerala, India, and
+          I’m Irshad Konnola, a full-stack engineer based in Kerala, India, and
           the founder of Tencio.
         </p>
       </div>
@@ -55,30 +86,19 @@ export default function About() {
         <div>
           <h2>Tools follow the problem.</h2>
           <p>
-            I work primarily with React, Next.js, TypeScript, and
-            Supabase/PostgreSQL. My experience also includes Electron desktop
-            clients, React Native mobile applications, and integrations with
-            external APIs and devices. My current HRMS work also involves
-            Flutter, with a focus on UI enhancements and quality assurance.
+            I work primarily with TypeScript, React, Next.js and
+            Supabase/PostgreSQL. These are grouped by how I have used them.
           </p>
-          <div className="skill-tags">
-            {[
-              "React",
-              "Next.js",
-              "TypeScript",
-              "Astro",
-              "Supabase",
-              "PostgreSQL",
-              "Electron",
-              "React Native",
-              "Flutter",
-              "Vite",
-              "REST APIs",
-              "Sanity",
-            ].map((s) => (
-              <span key={s}>{s}</span>
-            ))}
-          </div>
+          {skills.map((group) => (
+            <div key={group.title}>
+              <h3 className="skill-heading">{group.title}</h3>
+              <div className="skill-tags">
+                {group.items.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <section className="experience-section" id="experience">
@@ -87,19 +107,18 @@ export default function About() {
         <div className="experience-row experience-row-detailed">
           <span>NOV 2026 — PRESENT</span>
           <div>
-            <h3>Full-Stack Developer & Flutter Developer</h3>
+            <h3>Full Stack Engineer</h3>
             <p>Ogera Ventures</p>
             <div className="experience-detail">
-              <h4>Flutter and Next.js application development</h4>
+              <h4>HRMS: UI enhancements and quality assurance</h4>
               <p>
                 Since 10 November 2026, I have contributed UI enhancements and
                 quality assurance to a multi-tenant HRMS application across web
                 and mobile. The product is currently in its testing phase.
               </p>
               <p>
-                I am expanding my Flutter experience while collaborating with a
-                senior Flutter developer, a backend developer, and HR colleagues
-                on the application.
+                The application uses Flutter and Next.js. I work with a senior
+                Flutter developer, a backend developer, and HR colleagues.
               </p>
             </div>
           </div>
@@ -131,6 +150,10 @@ export default function About() {
                   covering menus, kitchen order tickets (KOT), and billing.
                 </li>
                 <li>
+                  The team had about six people and the POS work covered four
+                  tenants. I also dockerised the ERP project.
+                </li>
+                <li>
                   Receipt printing and adapting workflows for different tenant
                   business models were key engineering challenges in this work.
                 </li>
@@ -149,7 +172,8 @@ export default function About() {
               Junior Software Engineer <span>Frontend</span>
             </h3>
             <p>
-              Zlight Research · Booking interfaces and real-time availability.
+              Zlight Research · Customer and manager portals for service
+              bookings, with real-time availability.
             </p>
           </div>
         </div>
@@ -157,7 +181,7 @@ export default function About() {
           <span>2018 — 2021</span>
           <div>
             <h3>B.Sc. Computer Science</h3>
-            <p>University of Calicut</p>
+            <p>University of Calicut · AWS Certified Cloud Practitioner</p>
           </div>
         </div>
         <a
@@ -177,15 +201,15 @@ export default function About() {
             I build SaaS products, business integrations, and web experiences,
             with experience delivering web, desktop, and mobile interfaces.
             Selected projects include Tencio GMS and Tencio Menu Hub. I am
-            interested in software and product engineering work spanning
-            applications, data, integrations, and ongoing operation.
+            interested in full-stack engineering work spanning applications,
+            data, integrations, and ongoing operation.
           </p>
         </details>
         <details>
           <summary>Where are you based?</summary>
           <p>
-            I’m based in Kerala, India. You can contact me to discuss remote
-            engineering opportunities and product collaborations.
+            I’m based in Kerala, India. You can contact me about remote roles,
+            roles in Kerala or Bengaluru, and product collaborations.
           </p>
         </details>
         <details>

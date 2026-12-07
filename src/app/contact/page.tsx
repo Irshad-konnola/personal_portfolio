@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { email, pageMeta } from "@/lib/site";
 export const metadata = pageMeta(
   "Contact",
@@ -24,10 +25,10 @@ export default function Contact() {
           <p className="eyebrow">TEAMS & OPPORTUNITIES</p>
           <h2>Let’s talk engineering.</h2>
           <p>
-            I’m interested in software and product engineering opportunities.
-            Share your team, the role, and the product you’re building,
-            especially where applications, integrations, and business workflows
-            meet.
+            I’m interested in full-stack engineering roles: remote, in Kerala,
+            or in Bengaluru. Share your team, the role, and the product you’re
+            building, especially where applications, integrations, and business
+            workflows meet.
           </p>
           <a
             className="button button-light"
@@ -48,7 +49,10 @@ export default function Contact() {
             href={`mailto:${email}?subject=${encodeURIComponent("Let’s discuss a project")}`}
           >
             Discuss a project
-          </a>
+          </a>{" "}
+          <Link className="text-link" href="/services">
+            See services
+          </Link>
         </section>
       </div>
       <div className="direct-contact">

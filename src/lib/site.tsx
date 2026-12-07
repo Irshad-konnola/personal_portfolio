@@ -47,7 +47,7 @@ export const person = {
   name: fullName,
   alternateName: "Irshad K",
   url: siteUrl,
-  jobTitle: "Software Engineer",
+  jobTitle: "Full Stack Engineer",
   worksFor: { "@type": "Organization", name: "Ogera Ventures" },
   description:
     "Software engineer based in Kerala, India and founder of Tencio. Building SaaS products, business automation, and web experiences.",
@@ -62,7 +62,8 @@ export const person = {
     "React",
     "TypeScript",
     "PostgreSQL",
-    "Flutter",
+    "LLM integration",
+    "Docker",
   ],
   homeLocation: { "@type": "Place", name: "Kerala, India" },
 };

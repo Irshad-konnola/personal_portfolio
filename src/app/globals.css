@@ -2334,3 +2334,102 @@ em {
     transition: none !important;
   }
 }
+
+.skill-heading {
+  margin-top: 24px;
+  font-size: 1rem;
+}
+.skill-heading + .skill-tags {
+  margin-top: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.breadcrumbs a {
+  display: inline-block;
+  padding-block: 4px;
+}
+.more-work p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs {
+  align-items: center;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 24px;
+}
+.service-section {
+  padding-block: 56px 16px;
+}
+.service-section > h2 {
+  font-size: 1.75rem;
+  margin-bottom: 20px;
+}
+.service-section:last-child {
+  padding-bottom: 80px;
+}
+.service-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 24px;
+  padding-left: 20px;
+}
+.service-steps span {
+  display: block;
+  color: var(--muted);
+}
+.inquiry-form {
+  display: grid;
+  gap: 16px;
+  max-width: 36rem;
+}
+.inquiry-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+.inquiry-form :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--surface);
+  border: 1px solid #8a9c96;
+  border-radius: 8px;
+}
+.inquiry-form button {
+  justify-self: start;
+  cursor: pointer;
+}
+.inquiry-form p {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.inquiry-form p a {
+  text-decoration: underline;
+}
+
+.testimonial {
+  margin: 24px 0;
+}
+.testimonial blockquote {
+  margin: 0 0 12px;
+}
+.testimonial figcaption {
+  color: var(--muted);
+}
+.service-grid .testimonial {
+  margin: 0;
+}
