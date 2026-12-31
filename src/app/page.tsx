@@ -228,14 +228,16 @@ export default function Home() {
             <h3>Full Stack Engineer</h3>
             <p>Ogera Ventures</p>
           </div>
-          <p>Full-stack and Flutter development on HRM and CRM software.</p>
+          <p>
+            A multi-tenant CRM with a WhatsApp inbox, broadcasts and webhooks,
+            built with Next.js, FastAPI and PostgreSQL. Also HRM features in
+            Flutter.
+          </p>
         </div>
         <div className="experience-row">
-          <span>Aug 2025 — Aug 2026</span>
+          <span>Aug 2025 — Oct 2026</span>
           <div>
-            <h3>
-              Junior Software Engineer <span>Frontend</span>
-            </h3>
+            <h3>Software Engineer and Mobile App Developer</h3>
             <p>Nasscript Software Innovations</p>
           </div>
           <p>
@@ -246,9 +248,7 @@ export default function Home() {
         <div className="experience-row">
           <span>Jul 2023 — Jul 2025</span>
           <div>
-            <h3>
-              Junior Software Engineer <span>Frontend</span>
-            </h3>
+            <h3>Junior Software Engineer</h3>
             <p>Zlight Research</p>
           </div>
           <p>

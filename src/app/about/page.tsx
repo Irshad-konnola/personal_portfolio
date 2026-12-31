@@ -16,6 +16,7 @@ const skills = [
       "React Native",
       "Vite",
       "Flutter",
+      "Python (FastAPI)",
     ],
   },
   {
@@ -24,13 +25,17 @@ const skills = [
       "PostgreSQL",
       "Supabase",
       "REST APIs",
+      "Webhooks",
       "WebSockets",
       "Razorpay",
       "WhatsApp automation",
       "Hardware devices",
     ],
   },
-  { title: "AI", items: ["Gemini API", "Groq API", "LLM tool calling"] },
+  {
+    title: "AI",
+    items: ["Gemini API", "Groq API", "Llama", "LLM tool calling"],
+  },
   {
     title: "Delivery & operations",
     items: ["Docker", "GitHub Actions", "Sentry"],
@@ -113,11 +118,33 @@ export default function About() {
             <div className="experience-detail">
               <h4>HRM and CRM software</h4>
               <p>
-                Since November 2026, I have worked on full-stack and Flutter
-                development for HRM and CRM software: Flutter mobile screens and
-                user flows for a multi-tenant HRM product, web features and
-                interface improvements with Next.js, and end-to-end testing
-                before release.
+                Since November 2026, I have worked across the frontend, backend,
+                database migrations and deployment of a multi-tenant CRM, using
+                Next.js, FastAPI and PostgreSQL. A client with three branches
+                uses it every day.
+              </p>
+              <ul>
+                <li>
+                  I built a shared WhatsApp inbox with live updates, media and
+                  voice messages, chat assignment and private notes.
+                </li>
+                <li>
+                  I built WhatsApp broadcasts with scheduling, retries for
+                  failed messages, and checks that skip people who already
+                  received the message.
+                </li>
+                <li>
+                  I secured the webhooks with signature verification and blocked
+                  duplicate messages.
+                </li>
+                <li>
+                  I redesigned the field-team map, adding road routes and
+                  distances.
+                </li>
+              </ul>
+              <p>
+                I also develop web and Flutter mobile features for a
+                multi-tenant HRM product.
               </p>
               <p>
                 I work with a senior Flutter developer, a backend developer, and
@@ -127,20 +154,18 @@ export default function About() {
           </div>
         </div>
         <div className="experience-row experience-row-detailed">
-          <span>AUG 2025 — AUG 2026</span>
+          <span>AUG 2025 — OCT 2026</span>
           <div>
-            <h3>
-              Junior Software Engineer <span>Frontend</span>
-            </h3>
+            <h3>Software Engineer and Mobile App Developer</h3>
             <p>Nasscript Software Innovations</p>
             <div className="experience-detail">
               <h4>Multi-tenant ERP and restaurant POS</h4>
               <p>
                 I worked on POS, inventory, and warehouse modules in a React and
                 Vite ERP application, including receipt-printer integration
-                across its web and Electron applications. The ERP remains in
-                development, with inventory and related sales and purchase
-                workflows delivered and in use.
+                across its web and Electron applications. Inventory and related
+                sales and purchase workflows were delivered and used by
+                businesses.
               </p>
               <ul>
                 <li>
@@ -154,7 +179,8 @@ export default function About() {
                 </li>
                 <li>
                   The team had about six people and the POS work covered four
-                  tenants. I also dockerised the ERP project.
+                  tenants. I also built small REST APIs and database changes,
+                  and dockerised the ERP project.
                 </li>
                 <li>
                   Receipt printing and adapting workflows for different tenant
@@ -176,9 +202,7 @@ export default function About() {
         <div className="experience-row">
           <span>JUL 2023 — JUL 2025</span>
           <div>
-            <h3>
-              Junior Software Engineer <span>Frontend</span>
-            </h3>
+            <h3>Junior Software Engineer</h3>
             <p>
               Zlight Research · Customer and manager portals for service
               bookings, with real-time availability.
