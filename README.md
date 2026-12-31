@@ -59,7 +59,7 @@ After release, verify the live canonical links, robots rules, sitemap, social im
 
 ## Documents and content accuracy
 
-`python scripts/create-resume.py` generates a searchable one-page resume; `python scripts/create-gms-case-study.py` generates the reusable case-study documents. These scripts require ReportLab, PyMuPDF, Pillow, and Windows Arial fonts. Render and inspect generated PDFs before replacing public documents.
+The public resume is exported from an editable Word document kept outside this repository; `python scripts/create-resume.py` generates the earlier one-page version; `python scripts/create-gms-case-study.py` generates the reusable case-study documents. These scripts require ReportLab, PyMuPDF, Pillow, and Windows Arial fonts. Render and inspect generated PDFs before replacing public documents.
 
 Employer products remain confidential; the site describes individual contributions without distributing employer source code. Product limitations are stated alongside shipped capabilities. Backups, additional GMS deployments, and shared multi-tenancy remain future work. Research captures, personal planning notes, credentials, and generated QA outputs are excluded from this repository and deployment.
 

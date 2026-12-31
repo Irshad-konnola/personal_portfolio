@@ -162,7 +162,7 @@ export const projects: Project[] = [
     imageCaption:
       "A workflow illustration. The employer’s screens and source code are not published.",
     stack: ["Next.js", "TypeScript", "WebSockets", "REST APIs"],
-    role: "One of two frontend developers",
+    role: "One of two developers on the web portals",
     context:
       "Zearch let customers book services such as auditoriums and parking slots, while managers handled them from a separate portal. At Zlight Research, two of us shared the work on its Next.js and TypeScript frontend.",
     approach: [
